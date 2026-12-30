@@ -1,0 +1,37 @@
+<data inherit_id="website.layout" name="Noctis" active="True">
+  <xpath expr="//div[@id='footer']" position="replace">
+    <div id="footer" class="oe_structure oe_structure_solo nt-footer" t-ignore="true" t-if="not no_footer">
+      <div class="nt-container">
+        <div class="nt-footer-grid">
+          <div class="nt-footer-brand">
+            <img class="nt-footer-logo" t-att-src="'/web/image/website/%s/logo' % website.id" alt="Website Logo" loading="lazy"/>
+            <p>Your IT partner for support, consulting and automation – with a focus on Linux and open source.</p>
+          </div>
+
+          <div class="nt-footer-col">
+            <h3>Pages</h3>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/contactus">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="nt-footer-col">
+            <h3>Legal</h3>
+            <ul>
+              <li><a href="/privacy">Privacy</a></li>
+            </ul>
+          </div>
+
+          <div class="nt-footer-col">
+            <h3>Contact</h3>
+            <ul>
+              <li><a href="mailto:kontakt@example.com">kontakt@example.com</a></li>
+              <li>Sampletown</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </xpath>
+</data>

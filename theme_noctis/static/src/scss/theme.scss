@@ -1,0 +1,1136 @@
+// =========================================================
+// Noctis – Dark IT Theme (Odoo 19)
+// Farbpalette (o-color-1..5):
+// #D93F87 (Pink) · #44318D (Indigo) · #3A86FF (Blau)
+// #232323 (Dunkel) · #5603AD (Violett)
+// =========================================================
+
+$nt-pink: #D93F87;
+$nt-pink-dark: #B8326F;
+$nt-pink-soft: rgba(217, 63, 135, .12);
+$nt-indigo: #44318D;
+$nt-violet: #5603AD;
+$nt-blue: #3A86FF;
+$nt-dark: #232323;
+$nt-dark-2: #1B1B1D;
+$nt-white: #FFFFFF;
+$nt-muted-bg: #F8F9FA;
+$nt-text-muted: #5C636B;
+$nt-text-on-dark: rgba(255, 255, 255, .78);
+$nt-border: #E5E7EB;
+$nt-radius: 14px;
+$nt-shadow-hover: 0 20px 45px -28px rgba(35, 35, 35, .45);
+$nt-container: 1160px;
+$nt-ease: cubic-bezier(.22, .61, .36, 1);
+
+// ---------------------------------------------------------
+// Header (gilt für alle Seiten)
+// ---------------------------------------------------------
+#wrapwrap > header#top {
+    position: sticky;
+    top: 0;
+    z-index: 1035;
+
+    .navbar {
+        min-height: 74px;
+        background-color: rgba(35, 35, 35, .92) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+        box-shadow: none !important;
+    }
+
+    // Blur nur auf der Desktop-Navigation: auf Mobil wuerde
+    // backdrop-filter sonst das Offcanvas-Menue aus dem Viewport schieben.
+    .navbar.d-none.d-lg-block {
+        background-color: rgba(35, 35, 35, .86) !important;
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+    }
+
+    .navbar-brand img {
+        width: auto;
+        max-height: 34px;
+    }
+
+    // Desktop-Navigation
+    #top_menu > .nav-item > a.nav-link {
+        position: relative;
+        padding: .55rem .85rem !important;
+        color: rgba(255, 255, 255, .82) !important;
+        font-size: .78rem;
+        font-weight: 500;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: .85rem;
+            right: .85rem;
+            bottom: .22rem;
+            height: 2px;
+            background: $nt-pink;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s $nt-ease;
+        }
+
+        &:hover,
+        &.active {
+            color: #fff !important;
+
+            &::after { transform: scaleX(1); }
+        }
+    }
+
+    // Icons, Anmelden, Suche
+    .fa,
+    .oi { color: #fff; }
+
+    a.o_nav_link_btn {
+        padding: .45rem .8rem !important;
+        border-color: rgba(255, 255, 255, .28) !important;
+        border-radius: 10px;
+        color: #fff !important;
+        font-size: .82rem;
+    }
+
+    // CTA im Header
+    .btn_cta {
+        padding: .55rem 1rem;
+        border-radius: 10px;
+        font-size: .85rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    // Mobile
+    .o_header_mobile .navbar-toggler-icon { filter: invert(1); }
+
+    .o_navbar_mobile {
+        background: $nt-dark-2;
+        color: #fff;
+
+        .nav-link,
+        a:not(.btn) { color: rgba(255, 255, 255, .85) !important; }
+    }
+}
+
+#wrapwrap > header#top.nt-scrolled .navbar {
+    background-color: rgba(27, 27, 29, .97) !important;
+    box-shadow: 0 12px 32px -22px rgba(0, 0, 0, .95) !important;
+}
+
+// ---------------------------------------------------------
+// Basis: Container, Buttons, Typo-Feinschliff
+// ---------------------------------------------------------
+.nt-container {
+    width: 100%;
+    max-width: $nt-container;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.nt-page {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: $nt-dark;
+
+    h1, h2, h3 {
+        font-weight: 700;
+        letter-spacing: -.015em;
+        line-height: 1.1;
+    }
+
+    h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-bottom: .6em; }
+    h3 { font-size: 1.2rem; }
+    p { margin: 0 0 1rem; }
+    a { color: $nt-pink; }
+}
+
+.nt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .7rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .25s $nt-ease, color .25s $nt-ease,
+                border-color .25s $nt-ease, transform .25s $nt-ease;
+
+    &.nt-btn-lg { padding: .9rem 1.6rem; font-size: 1rem; }
+
+    &.nt-btn-primary {
+        background: $nt-pink;
+        color: #fff;
+
+        &:hover { background: $nt-pink-dark; color: #fff; transform: translateY(-2px); }
+    }
+
+    &.nt-btn-ghost {
+        background: rgba(255, 255, 255, .06);
+        border-color: rgba(255, 255, 255, .32);
+        color: #fff;
+
+        &:hover { background: rgba(255, 255, 255, .14); border-color: #fff; color: #fff; transform: translateY(-2px); }
+    }
+
+    &.nt-btn-light {
+        background: #fff;
+        color: $nt-dark;
+
+        &:hover { background: #F1F1F3; color: $nt-dark; transform: translateY(-2px); }
+    }
+
+    &.nt-btn-ghost-light {
+        background: transparent;
+        border-color: rgba(255, 255, 255, .55);
+        color: #fff;
+
+        &:hover { background: rgba(255, 255, 255, .14); border-color: #fff; color: #fff; transform: translateY(-2px); }
+    }
+}
+
+.nt-eyebrow {
+    margin: 0 0 1rem;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+
+    &.nt-eyebrow-pink { color: $nt-pink; }
+    &.nt-eyebrow-light { color: rgba(255, 255, 255, .8); }
+}
+
+// ---------------------------------------------------------
+// Hero
+// ---------------------------------------------------------
+.nt-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 88vh;
+    padding: 72px 0 88px;
+    overflow: hidden;
+    color: #fff;
+    background: $nt-dark;
+
+    .nt-hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url("/theme_noctis/static/src/img/hero.jpg") center / cover no-repeat;
+        transform: scale(1.04);
+        animation: ntHeroZoom 14s $nt-ease forwards;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, rgba(35, 35, 35, .95) 0%, rgba(35, 35, 35, .82) 42%, rgba(68, 49, 141, .78) 100%);
+        }
+    }
+
+    .nt-hero-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    h1 {
+        max-width: 18ch;
+        margin: 0 0 .45em;
+        color: #fff;
+        font-size: clamp(2.5rem, 6.2vw, 4.5rem);
+        font-weight: 800;
+        letter-spacing: -.03em;
+        line-height: 1.03;
+    }
+
+    .nt-accent { color: $nt-pink; }
+
+    .nt-lead {
+        max-width: 44ch;
+        margin-bottom: 2rem;
+        font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+        font-weight: 300;
+        color: $nt-text-on-dark;
+    }
+
+    .nt-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+    }
+
+    .nt-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem 1.5rem;
+        margin: 2.5rem 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: .9rem;
+        color: rgba(255, 255, 255, .72);
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+
+            &::before {
+                content: "";
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: $nt-pink;
+            }
+        }
+    }
+}
+
+@keyframes ntHeroZoom {
+    from { transform: scale(1.04); }
+    to { transform: scale(1); }
+}
+
+// Auf hohen Displays den Hero nicht endlos mitwachsen lassen
+@media (min-height: 900px) {
+    .nt-hero { min-height: 780px; }
+}
+
+
+// ---------------------------------------------------------
+// Sektionen
+// ---------------------------------------------------------
+.nt-section { padding: 110px 0; }
+.nt-section-light { background: $nt-white; }
+.nt-section-muted { background: $nt-muted-bg; }
+.nt-section-dark { background: $nt-dark; color: #fff; }
+
+.nt-section-head {
+    max-width: 640px;
+    margin-bottom: 3.25rem;
+
+    h2 { margin-bottom: .5rem; }
+
+    .nt-section-intro {
+        margin: 0;
+        font-size: 1.0625rem;
+        color: $nt-text-muted;
+    }
+}
+
+.nt-grid { display: grid; gap: 1.5rem; }
+.nt-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.nt-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+// ---------------------------------------------------------
+// Leistungs-Karten
+// ---------------------------------------------------------
+.nt-card {
+    padding: 2rem 1.75rem;
+    border: 1px solid $nt-border;
+    border-radius: $nt-radius;
+    background: #fff;
+    transition: transform .35s $nt-ease, border-color .35s $nt-ease, box-shadow .35s $nt-ease;
+
+    &:hover {
+        transform: translateY(-6px);
+        border-color: $nt-pink;
+        box-shadow: $nt-shadow-hover;
+    }
+
+    h3 { color: $nt-dark; }
+
+    p {
+        margin: 0;
+        font-size: .97rem;
+        color: $nt-text-muted;
+    }
+
+    .nt-card-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        margin-bottom: 1.25rem;
+        border-radius: 12px;
+        background: $nt-pink-soft;
+        color: $nt-pink;
+
+        svg { width: 24px; height: 24px; }
+    }
+}
+
+// ---------------------------------------------------------
+// Projekte
+// ---------------------------------------------------------
+.nt-project {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid $nt-border;
+    border-radius: $nt-radius;
+    background: #fff;
+    transition: transform .35s $nt-ease, box-shadow .35s $nt-ease, border-color .35s $nt-ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: rgba(217, 63, 135, .55);
+        box-shadow: $nt-shadow-hover;
+    }
+
+    .nt-project-media {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 16 / 10;
+        background: #ECEEF1;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(35, 35, 35, 0);
+            transition: background .4s $nt-ease;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform .6s $nt-ease;
+        }
+    }
+
+    &:hover .nt-project-media {
+        img { transform: scale(1.045); }
+        &::after { background: rgba(35, 35, 35, .18); }
+    }
+
+    .nt-project-body {
+        padding: 1.6rem 1.75rem 1.75rem;
+
+        h3 { margin: .35rem 0 .4rem; font-size: 1.35rem; }
+        p { margin-bottom: 1.25rem; color: $nt-text-muted; }
+    }
+
+    .nt-pill {
+        display: inline-block;
+        padding: .25rem .65rem;
+        border-radius: 999px;
+        background: $nt-pink-soft;
+        color: $nt-pink-dark;
+        font-size: .74rem;
+        font-weight: 600;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+    }
+
+    .nt-link-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        font-size: .95rem;
+        font-weight: 600;
+        color: $nt-pink;
+        text-decoration: none;
+
+        span { transition: transform .3s $nt-ease; }
+
+        &:hover span { transform: translateX(4px); }
+    }
+}
+
+
+// ---------------------------------------------------------
+// Über mich / Werdegang
+// ---------------------------------------------------------
+.nt-about {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 3.5rem 4rem;
+    align-items: center;
+
+    .nt-about-text {
+        p { color: $nt-text-on-dark; }
+        h2 { margin-bottom: 1.1rem; color: #fff; }
+        strong { color: #fff; font-weight: 600; }
+    }
+
+    .nt-signature {
+        max-width: 220px;
+        margin: 1.75rem 0 0;
+        padding-top: 1.1rem;
+        border-top: 1px solid rgba(255, 255, 255, .14);
+        color: #fff;
+        font-size: 1.05rem;
+        font-weight: 600;
+    }
+
+    .nt-about-media {
+        position: relative;
+
+        img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: $nt-radius;
+        }
+    }
+
+    .nt-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin: 1.4rem 0 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            padding: .32rem .75rem;
+            border: 1px solid rgba(255, 255, 255, .22);
+            border-radius: 999px;
+            color: rgba(255, 255, 255, .85);
+            font-size: .78rem;
+            letter-spacing: .06em;
+        }
+
+        li:nth-child(-n+2) {
+            border-color: rgba(217, 63, 135, .6);
+            background: rgba(217, 63, 135, .14);
+            color: #fff;
+        }
+    }
+
+    .nt-career {
+        grid-column: 1 / -1;
+        margin-top: 1rem;
+        padding-top: 2.25rem;
+        border-top: 1px solid rgba(255, 255, 255, .14);
+    }
+
+    .nt-career-title {
+        margin-bottom: 1.75rem;
+        color: rgba(255, 255, 255, .6);
+        font-size: .76rem;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+    }
+
+    .nt-timeline {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem 2.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            position: relative;
+            padding-left: 1.6rem;
+            border-left: 2px solid rgba(255, 255, 255, .14);
+
+            &::before {
+                content: "";
+                position: absolute;
+                left: -6px;
+                top: .4rem;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: $nt-pink;
+                box-shadow: 0 0 0 4px rgba(217, 63, 135, .18);
+            }
+        }
+
+        .nt-timeline-period {
+            display: block;
+            margin-bottom: .3rem;
+            color: $nt-pink;
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .nt-timeline-body {
+            h4 {
+                margin: 0 0 .35rem;
+                color: #fff;
+                font-size: 1.15rem;
+                font-weight: 700;
+            }
+
+            p {
+                margin: 0;
+                color: $nt-text-on-dark;
+                font-size: .95rem;
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------
+// Kontakt-CTA
+// ---------------------------------------------------------
+.nt-cta {
+    padding: 104px 0;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(120deg, $nt-indigo 0%, $nt-violet 48%, $nt-pink 100%);
+
+    .nt-cta-inner { max-width: 720px; }
+
+    h2 {
+        margin-bottom: .5rem;
+        color: #fff;
+        font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+    }
+
+    .nt-cta-text {
+        margin-bottom: 2rem;
+        color: rgba(255, 255, 255, .86);
+        font-size: 1.0625rem;
+    }
+
+    .nt-cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+        justify-content: center;
+    }
+
+    .nt-cta-mail {
+        margin: 2rem 0 0;
+        color: rgba(255, 255, 255, .78);
+        font-size: .92rem;
+
+        a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    }
+}
+
+
+// ---------------------------------------------------------
+// Footer
+// ---------------------------------------------------------
+footer#bottom {
+    background: $nt-dark-2 !important;
+    color: rgba(255, 255, 255, .7);
+
+    .o_footer_copyright {
+        border-top: 1px solid rgba(255, 255, 255, .08);
+        background: transparent !important;
+        color: rgba(255, 255, 255, .48) !important;
+
+        .text-muted,
+        a { color: rgba(255, 255, 255, .48) !important; }
+    }
+}
+
+.nt-footer {
+    padding: 64px 0 56px;
+    color: rgba(255, 255, 255, .7);
+
+    .nt-footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 2.5rem;
+    }
+
+    .nt-footer-logo {
+        width: auto;
+        max-height: 32px;
+        margin-bottom: 1.1rem;
+    }
+
+    .nt-footer-brand p {
+        max-width: 34ch;
+        margin: 0;
+        font-size: .93rem;
+    }
+
+    .nt-footer-col {
+        h3 {
+            margin: 0 0 1rem;
+            color: #fff;
+            font-size: .76rem;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        ul {
+            display: grid;
+            gap: .55rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li,
+        a {
+            color: rgba(255, 255, 255, .7);
+            font-size: .93rem;
+            text-decoration: none;
+        }
+
+        a:hover { color: $nt-pink; }
+    }
+}
+
+// ---------------------------------------------------------
+// Scroll-Reveal
+// ---------------------------------------------------------
+.nt-reveal {
+    transition: opacity .65s $nt-ease, transform .65s $nt-ease;
+    transition-delay: var(--delay, 0s);
+}
+
+html.nt-js .nt-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+
+    &.nt-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// ---------------------------------------------------------
+// Responsive
+// ---------------------------------------------------------
+@media (max-width: 1080px) {
+    .nt-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .nt-about .nt-timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .nt-about {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 720px) {
+    .nt-section { padding: 76px 0; }
+
+    .nt-hero {
+        min-height: auto;
+        padding: 56px 0 64px;
+    }
+
+    .nt-grid-4,
+    .nt-grid-2 { grid-template-columns: 1fr; }
+
+    .nt-about .nt-timeline {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+
+    .nt-cta { padding: 76px 0; }
+
+    .nt-footer .nt-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .nt-footer .nt-footer-brand { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nt-hero .nt-hero-bg { animation: none; }
+
+    .nt-page *,
+    .nt-page *::before,
+    .nt-page *::after,
+    .nt-footer * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html.nt-js .nt-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+// ---------------------------------------------------------
+// Unterseiten (Projekte, Kontakt, Rechtliches, Links)
+// ---------------------------------------------------------
+.nt-page-hero {
+    padding: 96px 0 72px;
+    color: #fff;
+    background: linear-gradient(115deg, $nt-dark 0%, $nt-dark 58%, $nt-indigo 100%);
+
+    h1 {
+        margin: 0 0 .35em;
+        color: #fff;
+        font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+        letter-spacing: -.025em;
+    }
+
+    .nt-lead {
+        max-width: 52ch;
+        margin: 0;
+        font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+        font-weight: 300;
+        color: $nt-text-on-dark;
+    }
+
+    .nt-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+        margin-top: 1.75rem;
+    }
+
+    .nt-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem 1.5rem;
+        margin: 1.75rem 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: .9rem;
+        color: rgba(255, 255, 255, .72);
+
+        li { display: flex; align-items: center; gap: .55rem; }
+
+        li::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: $nt-pink;
+        }
+    }
+}
+
+.nt-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.nt-text {
+    max-width: 68ch;
+
+    p { margin-bottom: 1rem; color: $nt-text-muted; }
+}
+
+.nt-project-note {
+    margin: -.75rem 0 1.1rem;
+    font-size: .85rem;
+    color: $nt-text-muted;
+
+    &::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: .45rem;
+        border-radius: 50%;
+        background: $nt-pink;
+        vertical-align: middle;
+    }
+}
+
+// Schritt-für-Schritt-Liste (Fahrplan)
+.nt-steps {
+    counter-reset: nt-step;
+    display: grid;
+    gap: 1rem;
+    max-width: 780px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        position: relative;
+        padding: 1.05rem 1.25rem 1.05rem 3.4rem;
+        border: 1px solid $nt-border;
+        border-radius: $nt-radius;
+        background: #fff;
+    }
+
+    li::before {
+        counter-increment: nt-step;
+        content: counter(nt-step);
+        position: absolute;
+        left: 1.1rem;
+        top: 1rem;
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: $nt-pink-soft;
+        color: $nt-pink;
+        font-size: .85rem;
+        font-weight: 700;
+    }
+
+    p { margin: 0; color: $nt-text-muted; }
+}
+
+.nt-steps-label {
+    display: block;
+    margin-bottom: .15rem;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: $nt-pink;
+}
+
+// Tarif-Karten (Free & Pro)
+.nt-plan {
+    padding: 2rem 1.75rem;
+    border: 1px solid $nt-border;
+    border-radius: $nt-radius;
+    background: #fff;
+
+    h3 { margin-bottom: .75rem; font-size: 1.35rem; }
+
+    p { margin: 0; color: $nt-text-muted; }
+}
+
+.nt-plan-highlight {
+    border-color: rgba(217, 63, 135, .6);
+    box-shadow: $nt-shadow-hover;
+}
+
+// Zurück-Link
+.nt-backlink-wrap {
+    padding: 28px 0 56px;
+    background: $nt-white;
+}
+
+.nt-backlink {
+    font-size: .92rem;
+    font-weight: 600;
+    color: $nt-pink;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+}
+
+
+// Rechtstexte (Impressum, Datenschutz, Cookie-Richtlinie)
+.nt-legal,
+.nt-legal-body {
+    max-width: 860px;
+
+    h1,
+    h2 {
+        margin: 2rem 0 .75rem;
+        color: $nt-dark;
+        font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+        line-height: 1.25;
+    }
+
+    h1:first-child,
+    h2:first-child { margin-top: 0; }
+
+    h3 {
+        margin: 1.6rem 0 .5rem;
+        color: $nt-dark;
+        font-size: 1.12rem;
+    }
+
+    p,
+    li {
+        color: $nt-text-muted;
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    p { margin: 0 0 1rem; }
+
+    ul,
+    ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+
+    a { color: $nt-pink; }
+
+    // Odoo-Snippets innerhalb der Rechtstexte neutralisieren
+    .s_text_block { padding: 0; }
+
+    .s_table_of_content { background: transparent; }
+
+    .s_table_of_content_navbar { background: transparent; }
+
+    .table_of_content_link {
+        font-size: .86rem;
+        color: $nt-text-muted;
+        border-left: 2px solid transparent;
+
+        &.active,
+        &:hover { color: $nt-pink; }
+    }
+}
+
+// Kontaktseite
+.nt-contact-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 2.5rem 3rem;
+    align-items: start;
+}
+
+.nt-contact-info {
+    h3 {
+        margin: 0 0 .75rem;
+        font-size: 1.1rem;
+    }
+
+    p { color: $nt-text-muted; }
+
+    p + h3 { margin-top: 1.75rem; }
+}
+
+.nt-contact-list {
+    display: grid;
+    gap: .6rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        gap: .1rem;
+    }
+
+    span {
+        font-size: .74rem;
+        font-weight: 600;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: $nt-text-muted;
+    }
+
+    a {
+        font-weight: 600;
+        color: $nt-dark;
+        text-decoration: none;
+
+        &:hover { color: $nt-pink; }
+    }
+}
+
+.nt-form-card {
+    padding: 2rem 1.75rem;
+    border: 1px solid $nt-border;
+    border-radius: $nt-radius;
+    background: #fff;
+    box-shadow: $nt-shadow-hover;
+
+    h3 {
+        margin: 0 0 1.25rem;
+        font-size: 1.2rem;
+    }
+
+    .s_website_form { margin: 0; }
+
+    .s_website_form_rows > [class*="col-"] { width: 100%; }
+
+    // Labels über die Felder legen (statt 200px-Spalte)
+    .s_col_no_resize { flex-direction: column; }
+
+    .s_website_form_label {
+        width: auto !important;
+        margin-bottom: .2rem;
+        font-size: .85rem;
+        color: $nt-text-muted;
+    }
+
+    .form-control {
+        padding: .65rem .8rem;
+        border-color: $nt-border;
+        border-radius: 10px;
+    }
+
+    .form-control:focus {
+        border-color: $nt-pink;
+        box-shadow: 0 0 0 3px $nt-pink-soft;
+    }
+
+    .s_website_form_submit { margin-top: .5rem; }
+}
+
+// Link-Empfehlung
+.nt-linkcard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border: 1px solid $nt-border;
+    border-radius: $nt-radius;
+    background: #fff;
+    transition: transform .35s $nt-ease, box-shadow .35s $nt-ease, border-color .35s $nt-ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: rgba(217, 63, 135, .55);
+        box-shadow: $nt-shadow-hover;
+    }
+
+    .nt-linkcard-media {
+        overflow: hidden;
+        aspect-ratio: 16 / 10;
+        background: #ECEEF1;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s $nt-ease;
+        }
+    }
+
+    &:hover .nt-linkcard-media img { transform: scale(1.04); }
+
+    .nt-linkcard-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: .75rem;
+        padding: 2rem 2.25rem;
+
+        h3 { margin: 0; font-size: 1.35rem; }
+
+        p { margin: 0; color: $nt-text-muted; }
+
+        .nt-btn { align-self: flex-start; }
+    }
+}
+
+// Responsive für Unterseiten
+@media (max-width: 1080px) {
+    .nt-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+    .nt-contact-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+    .nt-page-hero { padding: 64px 0 48px; }
+
+    .nt-grid-3 { grid-template-columns: 1fr; }
+
+    .nt-linkcard { grid-template-columns: 1fr; }
+
+    .nt-linkcard .nt-linkcard-body { padding: 1.6rem 1.5rem 1.75rem; }
+}
+
