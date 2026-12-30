@@ -88,3 +88,16 @@ class TestThemeNoctis(TransactionCase):
         ], limit=1)
         self.assertTrue(homepage)
         self.assertIn('nt-hero', homepage.with_context(lang='en_US').arch_db)
+
+    def test_reading_time(self):
+        blog = self.env['blog.blog'].search([], limit=1)
+        post = self.env['blog.post'].create({
+            'name': 'Reading time test',
+            'blog_id': blog.id,
+            'content': '<p>%s</p>' % ' '.join(['Wort'] * 400),
+        })
+        self.assertEqual(post.reading_time, 2)
+        post.content = '<p>zwei Wörter</p>'
+        self.assertEqual(post.reading_time, 1)
+        post.content = ''
+        self.assertEqual(post.reading_time, 0)

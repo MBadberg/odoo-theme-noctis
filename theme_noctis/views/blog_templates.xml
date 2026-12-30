@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Markus Badberg
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+
+    <!-- Lesezeit in der Beitrags-Info (Artikel-Seite) -->
+    <template id="blog_post_info_noctis"
+              inherit_id="website_blog.blog_post_info"
+              name="Noctis: reading time (post)">
+        <xpath expr="//div[@id='o_wblog_post_info']" position="inside">
+            <span t-if="blog_post.reading_time" class="nt-blog-meta">
+                <span class="me-1">·</span>
+                <i class="fa fa-book fa-fw" role="presentation"/>
+                <t t-out="blog_post.reading_time"/> Min. Lesezeit
+            </span>
+        </xpath>
+    </template>
+
+    <!-- Lesezeit in der Beitragsliste -->
+    <template id="post_info_noctis"
+              inherit_id="website_blog.post_info"
+              name="Noctis: reading time (list)">
+        <xpath expr="//time[@t-field='blog_post.post_date']" position="after">
+            <span t-if="blog_post.reading_time" class="px-2 text-nowrap nt-blog-meta">
+                <i class="fa fa-book text-muted me-1" role="presentation"/>
+                <t t-out="blog_post.reading_time"/> Min.
+            </span>
+        </xpath>
+    </template>
+
+    <!-- Zurück-Link + Lesezeit am Artikelende -->
+    <template id="blog_post_content_noctis"
+              inherit_id="website_blog.blog_post_content"
+              name="Noctis: post footer">
+        <xpath expr="//div[@t-field='blog_post.content']" position="after">
+            <div class="nt-blog-foot d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <a t-attf-href="#{blog_url(blog=blog_post.blog_id)}" class="nt-blog-back">
+                    <i class="fa fa-arrow-left me-2" role="presentation"/>
+                    Zurück zu <t t-out="blog.name"/>
+                </a>
+                <span t-if="blog_post.reading_time" class="nt-blog-read">
+                    <i class="fa fa-book me-2" role="presentation"/>
+                    <t t-out="blog_post.reading_time"/> Min. Lesezeit
+                </span>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

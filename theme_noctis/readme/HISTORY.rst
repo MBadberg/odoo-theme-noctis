@@ -1,3 +1,11 @@
+19.0.1.1.0 (2026-12-30)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* Website Blog styling: post cards, article typography, dark code blocks and tables
+* Reading time (``blog.post.reading_time``) shown in list and article
+* "Back to the blog" link at the end of each post
+* Store preview images for the blog (07-blog.png, 08-blog-post.png)
+
 19.0.1.0.0 (2026-12-30)
 ~~~~~~~~~~~~~~~~~~~~~~~
 

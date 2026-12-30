@@ -1134,3 +1134,170 @@ html.nt-js .nt-reveal {
     .nt-linkcard .nt-linkcard-body { padding: 1.6rem 1.5rem 1.75rem; }
 }
 
+// ---------------------------------------------------------
+// Blog (Website Blog) – Header, Karten, Artikel-Typografie
+// ---------------------------------------------------------
+// Blog-Header: Titel immer weiss (sonst Indigo auf Blau)
+.o_wblog_post_page_cover .o_wblog_post_name,
+.o_wblog_post_page_cover .o_wblog_post_subtitle,
+.o_wblog_post_page_cover .o_wblog_post_title a {
+    color: $nt-white !important;
+}
+
+// Blog-Liste: Karten mit Rahmen, Hover und klarer Typografie
+.o_wblog_post {
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: $nt-radius;
+    padding: 1rem 1rem 1.3rem;
+    transition: transform .25s $nt-ease, border-color .25s $nt-ease, box-shadow .25s $nt-ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: rgba(217, 63, 135, .55);
+        box-shadow: $nt-shadow-hover;
+    }
+
+    .o_blog_post_title {
+        font-size: 1.12rem;
+        font-weight: 600;
+        letter-spacing: -.01em;
+    }
+
+    .o_wblog_post_list_author {
+        font-size: .82rem;
+        opacity: .6;
+    }
+}
+
+// Artikel-Typografie (Post-Seite)
+.o_wblog_post_content_field {
+    font-size: 1.04rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, .82);
+
+    h2 {
+        margin: 2.4rem 0 .9rem;
+        padding-left: .9rem;
+        border-left: 4px solid $nt-pink;
+        font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+        letter-spacing: -.02em;
+        color: $nt-white;
+    }
+
+    h3 {
+        margin: 1.9rem 0 .7rem;
+        font-size: 1.18rem;
+        letter-spacing: -.01em;
+        color: $nt-white;
+    }
+
+    p { margin-bottom: 1.1rem; }
+
+    ul, ol { margin-bottom: 1.2rem; padding-left: 1.35rem; }
+
+    li { margin-bottom: .45rem; }
+
+    strong { color: $nt-white; font-weight: 600; }
+
+    a {
+        color: #FF7CB6;
+        text-decoration: underline;
+        text-decoration-color: rgba(217, 63, 135, .45);
+
+        &:hover { color: $nt-white; }
+    }
+
+    code {
+        padding: .1rem .35rem;
+        border: 1px solid rgba(255, 255, 255, .1);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, .09);
+        font-size: .9em;
+        color: #FFC2DF;
+    }
+
+    pre {
+        margin: 1.4rem 0 1.7rem;
+        padding: 1.1rem 1.25rem;
+        border: 1px solid rgba(255, 255, 255, .09);
+        border-radius: 12px;
+        background: #14141A;
+        overflow-x: auto;
+
+        code {
+            padding: 0;
+            border: 0;
+            background: none;
+            font-size: .88rem;
+            line-height: 1.6;
+            color: #E6E1F7;
+        }
+    }
+
+    table {
+        width: 100%;
+        margin: 1.4rem 0 1.8rem;
+        border-collapse: collapse;
+        font-size: .95rem;
+
+        th, td {
+            padding: .6rem .75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, .09);
+            vertical-align: top;
+        }
+
+        th {
+            color: $nt-white;
+            border-bottom-color: rgba(255, 255, 255, .25);
+        }
+    }
+
+    blockquote {
+        margin: 1.6rem 0;
+        padding: .9rem 1.2rem;
+        border-left: 4px solid $nt-blue;
+        border-radius: 0 10px 10px 0;
+        background: rgba(58, 134, 255, .08);
+        color: #DCE6FF;
+    }
+
+    img {
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: $nt-radius;
+    }
+
+    hr { margin: 2.4rem 0; border-color: rgba(255, 255, 255, .12); }
+}
+
+// Blog: Meta (Lesezeit) und Fußzeile mit Zurück-Link
+.nt-blog-meta {
+    opacity: .65;
+    white-space: nowrap;
+}
+
+.nt-blog-foot {
+    margin-top: 2.2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    font-size: .92rem;
+}
+
+.nt-blog-back {
+    display: inline-flex;
+    align-items: center;
+    padding: .6rem 1.05rem;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+    color: $nt-white;
+    text-decoration: none;
+    transition: border-color .2s $nt-ease, background-color .2s $nt-ease;
+
+    &:hover {
+        border-color: $nt-pink;
+        background: $nt-pink-soft;
+        color: $nt-white;
+    }
+}
+
+.nt-blog-read { color: rgba(255, 255, 255, .55); }

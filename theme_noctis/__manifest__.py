@@ -17,6 +17,8 @@ Features
 * Homepage: hero with dark overlay, service cards, project cards,
   about section with a milestones timeline, contact CTA with a gradient
 * Dark, four-column footer
+* Blog styling (Website Blog): post cards, article typography, dark code
+  blocks, tables, reading time and a "back to the blog" link
 * Colour palette (o-color-1..5): #D93F87, #44318D, #3A86FF, #232323, #5603AD
 * Fonts: Inter Tight (headings) + Inter (body)
 * Scroll reveal and hover effects, respects prefers-reduced-motion
@@ -29,15 +31,17 @@ Installation
 All texts are demo content and can be edited in the website builder.
 """,
     'category': 'Theme',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'sequence': 200,
     'author': 'Markus Badberg, Odoo Community Association (OCA)',
     'website': 'https://github.com/MBadberg/odoo-theme-noctis',
     'maintainers': ['MBadberg'],
     'development_status': 'Production/Stable',
     'license': 'LGPL-3',
-    'depends': ['website'],
-    'data': [],
+    'depends': ['website', 'website_blog'],
+    'data': [
+        'views/blog_templates.xml',
+    ],
     'assets': {
         'web.assets_frontend': [
             'theme_noctis/static/src/scss/theme.scss',
@@ -52,6 +56,8 @@ All texts are demo content and can be edited in the website builder.
         'static/description/screenshots/04-about.png',
         'static/description/screenshots/05-contact.png',
         'static/description/screenshots/06-mobile.png',
+        'static/description/screenshots/07-blog.png',
+        'static/description/screenshots/08-blog-post.png',
     ],
     'price': 0.0,
     'support': 'info@badberg.online',
