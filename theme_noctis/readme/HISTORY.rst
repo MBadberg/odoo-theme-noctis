@@ -1,3 +1,10 @@
+19.0.1.2.0 (2026-12-31)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* Hero image is a regular ``<img>`` element instead of a CSS background image,
+  so it can be replaced in the website builder (no image path hard-coded in the
+  stylesheet)
+
 19.0.1.1.0 (2026-12-30)
 ~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -4,7 +4,9 @@
     <div id="wrap" class="oe_structure oe_empty nt-page">
 
       <section class="nt-hero" data-name="Hero">
-        <div class="nt-hero-bg" role="img" aria-label="Server room with network cabling"></div>
+        <div class="nt-hero-bg">
+          <img src="/theme_noctis/static/src/img/hero.jpg" alt="Server room with network cabling" loading="eager" width="1920" height="1077"/>
+        </div>
         <div class="nt-container nt-hero-inner">
           <p class="nt-eyebrow nt-eyebrow-pink nt-reveal">IT Support · Consulting · Smart Home</p>
           <h1 class="nt-reveal" style="--delay:.06s">IT that <span class="nt-accent">simply</span> works.</h1>

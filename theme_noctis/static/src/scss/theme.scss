@@ -223,9 +223,19 @@ $nt-ease: cubic-bezier(.22, .61, .36, 1);
     .nt-hero-bg {
         position: absolute;
         inset: 0;
-        background: url("/theme_noctis/static/src/img/hero.jpg") center / cover no-repeat;
-        transform: scale(1.04);
-        animation: ntHeroZoom 14s $nt-ease forwards;
+        overflow: hidden;
+
+        // The hero picture is a real <img> element, so it is regular page
+        // content and can be replaced in the website builder (click the image
+        // > "Replace"). No image path is hard-coded in the stylesheet.
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.04);
+            animation: ntHeroZoom 14s $nt-ease forwards;
+        }
 
         &::after {
             content: "";
@@ -752,7 +762,7 @@ html.nt-js .nt-reveal {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .nt-hero .nt-hero-bg { animation: none; }
+    .nt-hero .nt-hero-bg img { animation: none; }
 
     .nt-page *,
     .nt-page *::before,

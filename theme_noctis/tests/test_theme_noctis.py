@@ -5,6 +5,7 @@ import base64
 
 from odoo.modules.module import get_manifest
 from odoo.tests import TransactionCase, tagged
+from odoo.tools import file_open
 
 from odoo.addons.theme_noctis.models.theme_utils import (
     PALETTE_URL,
@@ -40,6 +41,24 @@ class TestThemeNoctis(TransactionCase):
         langs = installed_languages(self.env)
         self.assertTrue(langs)
         self.assertTrue(all(isinstance(code, str) for code in langs))
+
+    def test_homepage_hero_is_an_image(self):
+        """The hero picture is a regular <img> element, not a CSS background.
+
+        A background image hard-coded in the stylesheet cannot be replaced in
+        the website builder; the picture has to be page content instead.
+        """
+        with file_open('theme_noctis/data/homepage_arch.xml') as fh:
+            arch = fh.read()
+        self.assertIn('class="nt-hero-bg"', arch)
+        self.assertIn(
+            '<img src="/theme_noctis/static/src/img/hero.jpg"', arch,
+            'The demo hero must be an <img> element inside the page content')
+        with file_open('theme_noctis/static/src/scss/theme.scss') as fh:
+            scss = fh.read()
+        self.assertNotIn(
+            'url("/theme_noctis/static/src/img/hero.jpg")', scss,
+            'The hero image must not be hard-coded in the stylesheet')
 
     def test_write_view_arch(self):
         view = self.env['ir.ui.view'].create({
