@@ -1,3 +1,10 @@
+19.0.1.2.1 (2026-12-31)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* The decorative gradient overlay of the hero (``.nt-hero-bg::after``) no longer
+  swallows clicks, so the hero picture can be selected and replaced in the
+  website builder
+
 19.0.1.2.0 (2026-12-31)
 ~~~~~~~~~~~~~~~~~~~~~~~
 

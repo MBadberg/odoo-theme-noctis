@@ -59,6 +59,9 @@ class TestThemeNoctis(TransactionCase):
         self.assertNotIn(
             'url("/theme_noctis/static/src/img/hero.jpg")', scss,
             'The hero image must not be hard-coded in the stylesheet')
+        self.assertIn(
+            'pointer-events: none', scss,
+            'The decorative hero overlay must not swallow clicks on the image')
 
     def test_write_view_arch(self):
         view = self.env['ir.ui.view'].create({

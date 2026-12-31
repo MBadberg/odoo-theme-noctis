@@ -242,6 +242,9 @@ $nt-ease: cubic-bezier(.22, .61, .36, 1);
             position: absolute;
             inset: 0;
             background: linear-gradient(115deg, rgba(35, 35, 35, .95) 0%, rgba(35, 35, 35, .82) 42%, rgba(68, 49, 141, .78) 100%);
+            // Decorative only: must not swallow clicks, otherwise the picture
+            // below cannot be selected in the website builder.
+            pointer-events: none;
         }
     }
 

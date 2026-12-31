@@ -31,7 +31,7 @@ Installation
 All texts are demo content and can be edited in the website builder.
 """,
     'category': 'Theme',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.2.1',
     'sequence': 200,
     'author': 'Markus Badberg, Odoo Community Association (OCA)',
     'website': 'https://github.com/MBadberg/odoo-theme-noctis',
